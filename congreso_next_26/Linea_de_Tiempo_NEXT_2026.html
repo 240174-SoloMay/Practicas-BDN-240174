@@ -1,0 +1,3272 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi experiencia NEXT 2026 | Marianna</title>
+
+    <style>
+
+        /* =========================================
+           01. IDENTIDAD VISUAL DEL CONGRESO
+        ========================================= */
+
+        :root {
+            --guinda: #781c38;
+            --guinda-oscuro: #57152b;
+            --verde: #008577;
+            --verde-oscuro: #00685d;
+            --menta: #80dcc7;
+            --verde-claro: #e9f5f0;
+            --fondo: #f4f5f3;
+            --blanco: #ffffff;
+            --texto: #263238;
+            --gris: #64748b;
+            --borde: #dce3df;
+            --sombra: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--verde);
+            outline-offset: 4px;
+        }
+
+        .contenedor {
+            width: min(1150px, 94%);
+            margin: auto;
+        }
+
+        /* =========================================
+           02. BARRA INSTITUCIONAL
+        ========================================= */
+
+        .barra-superior {
+            background: var(--blanco);
+            border-bottom: 4px solid var(--guinda);
+        }
+
+        .barra-contenido {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 18px 0;
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .marca-icono {
+            background: var(--guinda);
+            color: white;
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 29px;
+            font-weight: 800;
+        }
+
+        .marca h2 {
+            margin: 0;
+            color: var(--guinda);
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .marca small {
+            font-size: 12px;
+            color: var(--gris);
+        }
+
+        .fecha-evento {
+            color: var(--verde-oscuro);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* =========================================
+           03. PORTADA ACADÉMICA
+        ========================================= */
+
+        .portada {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 35px;
+            background: var(--blanco);
+            padding: 42px;
+            border: 1px solid var(--borde);
+            border-radius: 20px;
+            box-shadow: var(--sombra);
+            margin-top: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portada::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 7px;
+            background: var(--guinda);
+        }
+
+        .etiqueta {
+            display: inline-block;
+            color: var(--verde-oscuro);
+            background: var(--verde-claro);
+            padding: 7px 13px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(36px, 5.5vw, 58px);
+            line-height: 1.12;
+            font-weight: 850;
+            letter-spacing: -1.5px;
+            margin: 22px 0 15px;
+            color: var(--guinda);
+        }
+
+        h1 span {
+            display: block;
+            color: var(--verde-oscuro);
+        }
+
+        .linea-decorativa {
+            width: 85px;
+            height: 5px;
+            background: var(--verde);
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+
+        .descripcion {
+            color: var(--gris);
+            font-size: 16px;
+            max-width: 550px;
+        }
+
+        /* =========================================
+           04. BOTONES
+        ========================================= */
+
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .boton {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            padding: 12px 18px;
+            background: var(--guinda);
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 650;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .boton:hover {
+            background: var(--guinda-oscuro);
+            transform: translateY(-2px);
+        }
+
+        .boton-verde {
+            background: var(--verde-oscuro);
+        }
+
+        .boton-verde:hover {
+            background: #00564d;
+        }
+
+        .boton-claro {
+            background: white;
+            color: var(--verde-oscuro);
+            border-color: var(--verde);
+        }
+
+        .boton-claro:hover {
+            background: var(--verde-claro);
+        }
+
+        /* =========================================
+           05. INFORMACIÓN ACADÉMICA
+        ========================================= */
+
+        .perfil {
+            background: #f7f9f8;
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            padding: 25px;
+            align-self: center;
+        }
+
+        .perfil-encabezado {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .iniciales {
+            width: 58px;
+            height: 58px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            color: var(--guinda);
+            background: #f2e3e9;
+            border-radius: 12px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .perfil h3 {
+            font-size: 19px;
+            font-weight: 750;
+            line-height: 1.4;
+            color: var(--guinda);
+            margin: 0;
+        }
+
+        .perfil small {
+            color: var(--gris);
+            font-size: 13px;
+        }
+
+        .dato {
+            margin-top: 17px;
+        }
+
+        .dato span {
+            display: block;
+            font-size: 12px;
+            color: var(--verde-oscuro);
+            text-transform: uppercase;
+            font-weight: 750;
+            letter-spacing: 0.7px;
+            margin-bottom: 4px;
+        }
+
+        .dato strong {
+            font-size: 15px;
+        }
+
+        /* =========================================
+           06. RESUMEN DEL CONGRESO
+        ========================================= */
+
+        .resumen {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: var(--blanco);
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            margin: 24px 0;
+            padding: 22px 0;
+        }
+
+        .estadistica {
+            text-align: center;
+            padding: 8px 12px;
+            border-right: 1px solid var(--borde);
+        }
+
+        .estadistica:last-child {
+            border-right: none;
+        }
+
+        .estadistica strong {
+            display: block;
+            color: var(--verde-oscuro);
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .estadistica span {
+            color: var(--gris);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .estadistica.canceladas strong {
+            color: var(--guinda);
+        }
+
+        /* =========================================
+           07. TÍTULOS PRINCIPALES
+        ========================================= */
+
+        .seccion-titulo {
+            margin-top: 38px;
+            margin-bottom: 22px;
+        }
+
+        .seccion-titulo h2,
+        .reflexion-final h2 {
+            color: var(--guinda);
+            font-size: clamp(26px, 4vw, 34px);
+            font-weight: 800;
+            line-height: 1.3;
+            margin: 0 0 15px;
+        }
+
+        .seccion-titulo h2::after,
+        .reflexion-final h2::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            margin-top: 12px;
+            border-radius: 4px;
+            background: var(--verde);
+        }
+
+        .seccion-titulo p {
+            color: var(--gris);
+            font-size: 15px;
+            margin: 0;
+        }
+
+        /* =========================================
+           08. BUSCADOR Y FILTROS
+        ========================================= */
+
+        .herramientas {
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 28px;
+        }
+
+        .busqueda {
+            display: flex;
+            gap: 10px;
+        }
+
+        .busqueda input {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            font-size: 15px;
+            background: #fafcfb;
+        }
+
+        .dias {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 17px;
+        }
+
+        .dia-boton {
+            border: 1px solid var(--borde);
+            background: white;
+            color: var(--guinda);
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 650;
+            transition: 0.2s;
+        }
+
+        .dia-boton:hover {
+            background: #f5e7eb;
+        }
+
+        .dia-boton.activo {
+            background: var(--guinda);
+            color: white;
+            border-color: var(--guinda);
+        }
+
+        .contador {
+            font-size: 13px;
+            color: var(--gris);
+            margin: 14px 0 0;
+        }
+
+        /* =========================================
+           09. ENCABEZADOS DE LAS JORNADAS
+        ========================================= */
+
+        .jornada {
+            margin-bottom: 38px;
+        }
+
+        .jornada-titulo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 18px 22px;
+            background: linear-gradient(
+                120deg,
+                var(--guinda-oscuro),
+                var(--guinda)
+            );
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
+
+        .jornada-fecha {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .fecha-numero {
+            background: white;
+            color: var(--guinda);
+            border-radius: 9px;
+            width: 58px;
+            height: 65px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .fecha-numero strong {
+            font-size: 28px;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+
+        .fecha-numero small {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .jornada-titulo h3 {
+            color: white;
+            font-size: clamp(20px, 3vw, 26px);
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .jornada-subtitulo {
+            color: #f1dce3;
+            font-size: 13px;
+        }
+
+        .cantidad {
+            color: white;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 7px;
+            padding: 7px 13px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* =========================================
+           10. TARJETAS DE ACTIVIDADES
+        ========================================= */
+
+        .actividad {
+            background: white;
+            border: 1px solid var(--borde);
+            border-radius: 15px;
+            box-shadow: var(--sombra);
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .actividad-franja {
+            height: 5px;
+            background: var(--verde);
+        }
+
+        .actividad.cancelada .actividad-franja {
+            background: var(--guinda);
+        }
+
+        .actividad-contenido {
+            padding: 28px;
+        }
+
+        .actividad-superior {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .horario {
+            color: var(--verde-oscuro);
+            background: var(--verde-claro);
+            border-radius: 7px;
+            padding: 7px 13px;
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        .estado {
+            font-size: 12px;
+            font-weight: 750;
+            color: var(--verde-oscuro);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .estado.cancelado {
+            color: var(--guinda);
+        }
+
+        .actividad h4 {
+            color: var(--guinda);
+            font-size: clamp(22px, 3vw, 28px);
+            font-weight: 800;
+            line-height: 1.35;
+            margin: 20px 0 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .ponente {
+            color: #334155;
+            font-size: 15px;
+            font-weight: 600;
+            margin: 0 0 24px;
+        }
+
+        .subtitulo {
+            color: var(--verde-oscuro);
+            font-size: 19px;
+            font-weight: 750;
+            border-bottom: 1px solid var(--borde);
+            padding-bottom: 10px;
+            margin: 22px 0 15px;
+        }
+
+        /* =========================================
+           11. GALERÍA DE EVIDENCIAS
+        ========================================= */
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .imagen-tarjeta {
+            margin: 0;
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f5f7f6;
+        }
+
+        .imagen-boton {
+            display: block;
+            border: none;
+            width: 100%;
+            padding: 0;
+            background: transparent;
+        }
+
+        .imagen-tarjeta img {
+            width: 100%;
+            height: 230px;
+            display: block;
+            object-fit: contain;
+            transition: transform 0.2s;
+        }
+
+        .imagen-boton:hover img {
+            transform: scale(1.025);
+        }
+
+        .imagen-tarjeta figcaption {
+            padding: 12px;
+            background: white;
+            color: var(--verde-oscuro);
+            text-align: center;
+            font-size: 14px;
+            font-weight: 650;
+            border-top: 1px solid var(--borde);
+        }
+
+        .imagen-error {
+            text-align: center;
+            padding: 25px 15px;
+            color: var(--guinda);
+            font-size: 13px;
+        }
+
+        /* =========================================
+           12. REFLEXIONES INDIVIDUALES
+        ========================================= */
+
+        .reflexiones {
+            border-top: 1px solid var(--borde);
+            margin-top: 25px;
+            padding-top: 20px;
+        }
+
+        .reflexiones h5 {
+            color: var(--guinda);
+            margin: 0 0 18px;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .pestanas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .pestana {
+            border: 1px solid var(--borde);
+            border-radius: 7px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            background: white;
+            color: var(--verde-oscuro);
+        }
+
+        .pestana.activa {
+            background: var(--verde-oscuro);
+            color: white;
+            border-color: var(--verde-oscuro);
+        }
+
+        .reflexion-contenido {
+            background: #f3f8f6;
+            border-left: 4px solid var(--verde);
+            border-radius: 7px;
+            padding: 20px;
+            min-height: 105px;
+        }
+
+        .reflexion-contenido strong {
+            color: var(--verde-oscuro);
+            font-size: 17px;
+            font-weight: 750;
+        }
+
+        .reflexion-texto {
+            white-space: pre-wrap;
+            font-size: 15px;
+            margin: 8px 0 0;
+            overflow-wrap: anywhere;
+        }
+
+        .pendiente {
+            color: var(--gris);
+            font-style: italic;
+        }
+
+        .reflexion-acciones {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 14px;
+        }
+
+        .editor {
+            background: #fafcfb;
+            padding: 20px;
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .editor label {
+            display: block;
+            font-size: 15px;
+            color: var(--guinda);
+            font-weight: 700;
+            margin: 12px 0 7px;
+        }
+
+        .editor textarea {
+            width: 100%;
+            min-height: 100px;
+            resize: vertical;
+            padding: 12px;
+            border: 1px solid var(--borde);
+            border-radius: 7px;
+            background: white;
+            font-size: 15px;
+        }
+
+        .editor-botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .aviso {
+            padding: 18px;
+            margin: 18px 0;
+            border-left: 4px solid var(--guinda);
+            background: #faf0f3;
+            color: var(--guinda);
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .sin-resultados {
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            text-align: center;
+            color: var(--gris);
+        }
+
+        /* =========================================
+           13. REFLEXIONES GENERALES
+        ========================================= */
+
+        .reflexion-final {
+            background: white;
+            border: 1px solid var(--borde);
+            padding: 30px;
+            border-radius: 16px;
+            margin: 35px 0;
+        }
+
+        .reflexion-final label {
+            display: block;
+            font-size: 17px;
+            font-weight: 750;
+            color: var(--verde-oscuro);
+            margin: 22px 0 8px;
+        }
+
+        .reflexion-final textarea {
+            display: block;
+            width: 100%;
+            min-height: 115px;
+            resize: vertical;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 15px;
+        }
+
+        .reflexion-impresa {
+            display: none;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        /* =========================================
+           14. VISOR DE IMÁGENES
+        ========================================= */
+
+        dialog {
+            border: none;
+            border-radius: 14px;
+            max-width: 94vw;
+            max-height: 94vh;
+            background: white;
+            padding: 16px;
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.85);
+        }
+
+        .visor-controles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        #imagenAmpliada {
+            display: block;
+            max-width: 85vw;
+            max-height: 75vh;
+            object-fit: contain;
+            margin: auto;
+        }
+
+        #tituloImagen {
+            text-align: center;
+            font-size: 14px;
+            color: var(--gris);
+        }
+
+        /* =========================================
+           15. RESPALDOS Y PIE DE PÁGINA
+        ========================================= */
+
+        .utilidades {
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            background: white;
+            padding: 18px;
+            margin-bottom: 25px;
+        }
+
+        .utilidades summary {
+            color: var(--guinda);
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .utilidades p {
+            font-size: 13px;
+            color: var(--gris);
+        }
+
+        footer {
+            border-top: 4px solid var(--guinda);
+            background: white;
+            padding: 28px 15px;
+            text-align: center;
+            color: var(--gris);
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: var(--guinda);
+            font-size: 17px;
+        }
+
+        .nota {
+            color: var(--gris);
+            font-size: 13px;
+        }
+
+        /* =========================================
+           16. DISEÑO RESPONSIVO
+        ========================================= */
+
+        @media (max-width: 750px) {
+
+            .portada {
+                grid-template-columns: 1fr;
+                padding: 25px;
+                gap: 20px;
+            }
+
+            .resumen {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .estadistica:nth-child(2) {
+                border-right: none;
+            }
+
+            .estadistica strong {
+                font-size: 32px;
+            }
+
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+
+            .actividad-contenido {
+                padding: 18px;
+            }
+
+            .barra-contenido {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .imagen-tarjeta img {
+                height: 200px;
+            }
+
+            .reflexion-final {
+                padding: 18px;
+            }
+
+            .jornada-titulo {
+                padding: 15px;
+                flex-wrap: wrap;
+            }
+
+            .jornada-titulo h3 {
+                font-size: 21px;
+            }
+
+            .actividad h4 {
+                font-size: 23px;
+            }
+
+            .reflexiones h5 {
+                font-size: 19px;
+            }
+        }
+
+        @media (max-width: 420px) {
+
+            .acciones .boton {
+                width: 100%;
+            }
+
+            .dias {
+                gap: 6px;
+            }
+
+            .dia-boton {
+                flex: 1;
+                padding: 9px 10px;
+            }
+
+            .busqueda {
+                flex-direction: column;
+            }
+
+            .perfil {
+                padding: 16px;
+            }
+
+            .perfil h3 {
+                font-size: 16px;
+            }
+
+            .pestana {
+                flex: 1;
+                padding: 9px 10px;
+                font-size: 12px;
+            }
+
+            .fecha-numero {
+                width: 48px;
+                height: 55px;
+            }
+        }
+
+        /* =========================================
+           17. IMPRESIÓN Y EXPORTACIÓN A PDF
+        ========================================= */
+
+        @media print {
+
+            @page {
+                margin: 12mm;
+            }
+
+            body {
+                background: white;
+                font-size: 11px;
+            }
+
+            .contenedor {
+                width: 100%;
+            }
+
+            .herramientas,
+            .acciones,
+            .reflexion-acciones,
+            .pestanas,
+            .editor,
+            .utilidades,
+            dialog,
+            .sin-resultados {
+                display: none !important;
+            }
+
+            .portada {
+                padding: 20px;
+                box-shadow: none;
+            }
+
+            .actividad {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .actividad[hidden],
+            .jornada[hidden],
+            .reflexion-contenido[hidden] {
+                display: block !important;
+            }
+
+            .reflexion-contenido {
+                margin-bottom: 8px;
+                min-height: auto;
+            }
+
+            .imagen-tarjeta img {
+                height: 150px;
+            }
+
+            .galeria {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .jornada-titulo {
+                background: white;
+                border: 1px solid var(--guinda);
+                break-after: avoid;
+            }
+
+            .jornada-titulo h3,
+            .jornada-subtitulo,
+            .cantidad {
+                color: var(--guinda);
+            }
+
+            .actividad h4 {
+                font-size: 20px;
+            }
+
+            .reflexion-final textarea {
+                display: none;
+            }
+
+            .reflexion-impresa {
+                display: block;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- BARRA INSTITUCIONAL -->
+
+    <header class="barra-superior">
+
+        <div class="contenedor barra-contenido">
+
+            <div class="marca">
+
+                <div class="marca-icono">N</div>
+
+                <div>
+                    <h2>NEXT 2026</h2>
+                    <small>Congreso Internacional UTXJ</small>
+                </div>
+
+            </div>
+
+            <div class="fecha-evento">
+                23 – 27 NOVIEMBRE 2026
+            </div>
+
+        </div>
+
+    </header>
+
+    <main class="contenedor">
+
+        <!-- PORTADA PRINCIPAL -->
+
+        <header class="portada">
+
+            <div>
+
+                <span class="etiqueta">
+                    Bitácora académica
+                </span>
+
+                <h1>
+                    Mi experiencia
+                    <span>NEXT 2026</span>
+                </h1>
+
+                <div class="linea-decorativa"></div>
+
+                <p class="descripcion">
+                    Un recorrido por las conferencias, talleres
+                    y experiencias de aprendizaje del Segundo
+                    Congreso Internacional NEXT UTXJ.
+                </p>
+
+                <div class="acciones">
+
+                    <a
+                        class="boton"
+                        href="./BoletoCongreso/boleto_240174.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Consultar boleto oficial
+                    </a>
+
+                    <button
+                        class="boton boton-claro"
+                        type="button"
+                        id="imprimir"
+                    >
+                        Imprimir / PDF
+                    </button>
+
+                </div>
+
+            </div>
+
+            <aside class="perfil">
+
+                <div class="perfil-encabezado">
+
+                    <div class="iniciales">MG</div>
+
+                    <div>
+
+                        <h3>
+                            Marianna Mayte Gutiérrez Gayosso
+                        </h3>
+
+                        <small>Matrícula: 240174</small>
+
+                    </div>
+
+                </div>
+
+                <div class="dato">
+
+                    <span>Carrera</span>
+
+                    <strong>
+                        Ingeniería en Tecnologías de la Información
+                        e Innovación Digital
+                    </strong>
+
+                </div>
+
+                <div class="dato">
+
+                    <span>Asignatura</span>
+
+                    <strong>Base de Datos en la Nube</strong>
+
+                </div>
+
+                <div class="dato">
+
+                    <span>Docente</span>
+
+                    <strong>
+                        M.T.I. Marco A. Ramírez Hernández
+                    </strong>
+
+                </div>
+
+            </aside>
+
+        </header>
+
+        <!-- ESTADÍSTICAS -->
+
+        <section class="resumen"
+                 aria-label="Resumen del congreso">
+
+            <div class="estadistica">
+                <strong>5</strong>
+                <span>Jornadas</span>
+            </div>
+
+            <div class="estadistica">
+                <strong id="totalRealizadas">22</strong>
+                <span>Con evidencia*</span>
+            </div>
+
+            <div class="estadistica canceladas">
+                <strong id="totalCanceladas">2</strong>
+                <span>No realizadas</span>
+            </div>
+
+            <div class="estadistica">
+                <strong id="totalImagenes">47</strong>
+                <span>Imágenes originales</span>
+            </div>
+
+        </section>
+
+        <!-- TÍTULO DE LA BITÁCORA -->
+
+        <section class="seccion-titulo">
+
+            <h2>Mi recorrido por el congreso</h2>
+
+            <p>
+                Explora las actividades, evidencias y aprendizajes
+                de cada jornada del Congreso NEXT 2026.
+            </p>
+
+        </section>
+
+        <!-- BUSCADOR Y FILTROS -->
+
+        <section class="herramientas">
+
+            <div class="busqueda">
+
+                <input
+                    id="buscador"
+                    type="search"
+                    aria-label="Buscar actividad o ponente"
+                    placeholder="Buscar conferencia, taller o ponente..."
+                >
+
+                <button
+                    class="boton boton-claro"
+                    id="limpiarBusqueda"
+                    type="button"
+                >
+                    Limpiar
+                </button>
+
+            </div>
+
+            <div class="dias" id="filtrosDias">
+
+                <button
+                    class="dia-boton activo"
+                    data-dia="todos"
+                    aria-pressed="true"
+                    type="button"
+                >
+                    Todas
+                </button>
+
+                <button
+                    class="dia-boton"
+                    data-dia="lunes"
+                    aria-pressed="false"
+                    type="button"
+                >
+                    Lunes 23
+                </button>
+
+                <button
+                    class="dia-boton"
+                    data-dia="martes"
+                    aria-pressed="false"
+                    type="button"
+                >
+                    Martes 24
+                </button>
+
+                <button
+                    class="dia-boton"
+                    data-dia="miercoles"
+                    aria-pressed="false"
+                    type="button"
+                >
+                    Miércoles 25
+                </button>
+
+                <button
+                    class="dia-boton"
+                    data-dia="jueves"
+                    aria-pressed="false"
+                    type="button"
+                >
+                    Jueves 26
+                </button>
+
+                <button
+                    class="dia-boton"
+                    data-dia="viernes"
+                    aria-pressed="false"
+                    type="button"
+                >
+                    Viernes 27
+                </button>
+
+            </div>
+
+            <p class="contador"
+               id="contador"
+               aria-live="polite"></p>
+
+        </section>
+
+        <!-- ACTIVIDADES -->
+
+        <div id="listaActividades"></div>
+
+        <div
+            class="sin-resultados"
+            id="sinResultados"
+            hidden
+        >
+            No se encontraron actividades con esta búsqueda.
+        </div>
+
+        <!-- REFLEXIONES GENERALES -->
+
+        <section class="reflexion-final">
+
+            <h2>Mi aprendizaje durante NEXT 2026</h2>
+
+            <p class="nota">
+                Reflexión personal al finalizar la semana
+                del congreso.
+            </p>
+
+            <label for="conclusionFinal">
+                01 / Mi conclusión
+            </label>
+
+            <textarea
+                id="conclusionFinal"
+                placeholder="¿Qué aprendí durante el congreso?"
+            ></textarea>
+
+            <p class="reflexion-impresa"
+               id="imprimirConclusion"></p>
+
+            <label for="interesFinal">
+                02 / Puntos de interés
+            </label>
+
+            <textarea
+                id="interesFinal"
+                placeholder="¿Qué actividad me interesó más y por qué?"
+            ></textarea>
+
+            <p class="reflexion-impresa"
+               id="imprimirInteres"></p>
+
+            <label for="metaFinal">
+                03 / Mi meta personal
+            </label>
+
+            <textarea
+                id="metaFinal"
+                placeholder="¿Cómo aplicaré lo aprendido?"
+            ></textarea>
+
+            <p class="reflexion-impresa"
+               id="imprimirMeta"></p>
+
+            <div class="acciones">
+
+                <button
+                    class="boton boton-verde"
+                    id="guardarFinal"
+                    type="button"
+                >
+                    Guardar mis reflexiones
+                </button>
+
+            </div>
+
+            <p class="nota"
+               id="mensajeGuardado"
+               role="status"></p>
+
+        </section>
+
+        <!-- HERRAMIENTAS ADICIONALES -->
+
+        <details class="utilidades">
+
+            <summary>Herramientas de respaldo</summary>
+
+            <p>
+                Descarga tus reflexiones para recuperarlas
+                posteriormente en otro navegador.
+            </p>
+
+            <div class="acciones">
+
+                <button
+                    class="boton boton-verde"
+                    id="descargarRespaldo"
+                    type="button"
+                >
+                    Descargar respaldo
+                </button>
+
+                <button
+                    class="boton boton-claro"
+                    id="restaurarRespaldo"
+                    type="button"
+                >
+                    Restaurar respaldo
+                </button>
+
+            </div>
+
+            <input
+                type="file"
+                id="archivoRespaldo"
+                accept=".json,application/json"
+                hidden
+            >
+
+            <p class="nota">
+                Las reflexiones originales están incorporadas en esta página.
+                Las ediciones posteriores se guardan únicamente en este navegador
+                y no se publican automáticamente en GitHub.
+            </p>
+
+        </details>
+
+        <p class="nota">
+            * Recuento de 24 tarjetas: 22 con evidencia y 2 no realizadas.
+            El taller del jueves se encuentra agrupado en una tarjeta
+            con sus dos fichas informativas.
+        </p>
+
+    </main>
+
+    <!-- VISOR DE IMÁGENES -->
+
+    <dialog id="visor" aria-label="Visor de evidencias">
+
+        <div class="visor-controles">
+
+            <button
+                class="boton boton-claro"
+                id="anteriorImagen"
+                type="button"
+            >
+                Anterior
+            </button>
+
+            <button
+                class="boton boton-claro"
+                id="siguienteImagen"
+                type="button"
+            >
+                Siguiente
+            </button>
+
+            <button
+                class="boton"
+                id="cerrarVisor"
+                type="button"
+            >
+                Cerrar
+            </button>
+
+        </div>
+
+        <img id="imagenAmpliada"
+             alt="Evidencia ampliada">
+
+        <p id="tituloImagen"></p>
+
+    </dialog>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <strong>
+            2.º Congreso Internacional NEXT UTXJ
+        </strong>
+
+        <p>
+            Marianna Mayte Gutiérrez Gayosso · 240174
+        </p>
+
+        <p>
+            Base de Datos en la Nube |
+            Bitácora académica 2026
+        </p>
+
+    </footer>
+
+    <script>
+
+        /* =========================================
+           01. JORNADAS DEL CONGRESO
+        ========================================= */
+
+        const jornadas = [
+            {
+                id: "lunes",
+                nombre: "Lunes 23 de noviembre",
+                fecha: "23",
+                descripcion: "Primera jornada"
+            },
+            {
+                id: "martes",
+                nombre: "Martes 24 de noviembre",
+                fecha: "24",
+                descripcion: "Segunda jornada"
+            },
+            {
+                id: "miercoles",
+                nombre: "Miércoles 25 de noviembre",
+                fecha: "25",
+                descripcion: "Tercera jornada"
+            },
+            {
+                id: "jueves",
+                nombre: "Jueves 26 de noviembre",
+                fecha: "26",
+                descripcion: "Cuarta jornada"
+            },
+            {
+                id: "viernes",
+                nombre: "Viernes 27 de noviembre",
+                fecha: "27",
+                descripcion: "Última jornada"
+            }
+        ];
+
+        const actividades = [];
+
+        /* =========================================
+           02. REGISTRAR CONFERENCIAS
+        ========================================= */
+
+        function registrarConferencia(
+            dia,
+            carpeta,
+            numero,
+            extension,
+            opciones = {}
+        ) {
+
+            const magistral = dia === "viernes";
+
+            const subcarpeta = magistral
+                ? `ConferenciaMagistral${numero}`
+                : `Conferencia${numero}`;
+
+            const ruta = `./${carpeta}/${subcarpeta}/`;
+
+            const imagenes = [];
+
+            if (!opciones.cancelada) {
+
+                imagenes.push({
+                    ruta: ruta + `Evidencia${numero}.${extension}`,
+                    nombre: "Evidencia de participación"
+                });
+
+            }
+
+            imagenes.push({
+                ruta: ruta + (
+                    magistral
+                        ? `InformaciónPlatica${numero}.png`
+                        : `InformaciónPonencia${numero}.png`
+                ),
+                nombre: "Ficha del programa"
+            });
+
+            actividades.push({
+
+                id: `${dia}-${numero}`,
+                dia: dia,
+                numero: numero,
+
+                titulo: opciones.titulo || (
+                    magistral
+                        ? `Conferencia magistral ${numero}`
+                        : `Conferencia ${numero}`
+                ),
+
+                hora: opciones.hora || "Horario pendiente",
+
+                ponente: opciones.ponente || "Ponente pendiente",
+
+                modalidad: opciones.modalidad || (dia === "lunes" ? "Conferencia virtual" : ""),
+                sede: opciones.sede || "",
+
+                cancelada: opciones.cancelada || false,
+
+                motivo: opciones.motivo || "",
+
+                comentario: opciones.cancelada
+                    ? ruta + "No se pudo realizar la conferencia.txt"
+                    : "",
+
+                imagenes: imagenes
+
+            });
+        }
+
+                    /* LUNES 23 */
+
+            registrarConferencia(
+                "lunes",
+                "Lunes 23",
+                1,
+                "png",
+                {
+                    titulo: "De las Palabras a la Inteligencia Artificial: PLN en Español",
+                    hora: "09:00 a. m. - 10:00 a. m.",
+                    ponente: "Dr. Víctor Giovanni Morales Trujillo"
+                }
+            );
+
+            registrarConferencia(
+                "lunes",
+                "Lunes 23",
+                2,
+                "png",
+                {
+                    titulo: "Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa",
+                    hora: "10:00 a. m. - 11:00 a. m.",
+                    ponente: "Dra. Yenny Villuendas-Rey"
+                }
+            );
+
+            registrarConferencia(
+                "lunes",
+                "Lunes 23",
+                3,
+                "png",
+                {
+                    titulo: "No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás",
+                    hora: "11:00 a. m. - 12:00 p. m.",
+                    ponente: "Mtra. Erika Vilches González"
+                }
+            );
+
+            registrarConferencia(
+                "lunes",
+                "Lunes 23",
+                4,
+                "png",
+                {
+                    titulo: "Hackeando Mentes: La ingeniería social y su impacto en México",
+                    hora: "01:00 p. m. - 02:00 p. m.",
+                    ponente: "MGTI. Ricardo Luis Ignacio Sánchez"
+                }
+            );
+
+            registrarConferencia(
+                "lunes",
+                "Lunes 23",
+                5,
+                "png",
+                {
+                    titulo: "Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable",
+                    hora: "02:00 p. m. - 03:00 p. m.",
+                    ponente: "Dr. Héctor Pérez-Urbina"
+                }
+            );
+
+            registrarConferencia(
+                "lunes",
+                "Lunes 23",
+                6,
+                "png",
+                {
+                    titulo: "IA en entornos de desarrollo reales",
+                    hora: "03:00 p. m. - 04:00 p. m.",
+                    ponente: "Ing. Irving Jahir Ramírez Flores"
+                }
+            );
+
+            registrarConferencia(
+                "lunes",
+                "Lunes 23",
+                7,
+                "png",
+                {
+                    titulo: "Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration",
+                    hora: "04:00 p. m. - 05:00 p. m.",
+                    ponente: "Mtro. Alexander Agudelo Cárdenas"
+                }
+            );
+
+            registrarConferencia(
+                "lunes",
+                "Lunes 23",
+                8,
+                "png",
+                {
+                    titulo: "Análisis de datos para la toma de decisiones estratégicas",
+                    hora: "05:00 p. m. - 06:00 p. m.",
+                    ponente: "Dra. Lesly Katherin Herrera Riveros"
+                }
+            );
+
+                /* MARTES 24 */
+
+            registrarConferencia(
+                "martes",
+                "Martes 24",
+                1,
+                "jpeg",
+                {
+                    titulo: "Que nadie robe tu sonrisa",
+                    hora: "09:00 a. m. - 10:00 a. m.",
+                    ponente: "Paco de las empanadas",
+                    modalidad: "Conferencia magistral",
+                    sede: "Cancha techada"
+                }
+            );
+
+       
+            /* MIÉRCOLES 25 */
+
+            registrarConferencia(
+                "miercoles",
+                "Miercoles 25",
+                1,
+                "jpeg",
+                {
+                    titulo: "Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales",
+                    hora: "09:00 a. m. - 09:50 a. m.",
+                    ponente: "Dr. Juan Carlos González Islas",
+                    modalidad: "Conferencia presencial",
+                    sede: "Centro Cultural Xicotepec"
+                }
+            );
+
+            registrarConferencia(
+                "miercoles",
+                "Miercoles 25",
+                2,
+                "png",
+                {
+                    titulo: "Estado Actual de la Inteligencia Artificial",
+                    hora: "09:50 a. m. - 10:40 a. m.",
+                    ponente: "Dr. Felix Agustín Castro Espinoza",
+                    modalidad: "Conferencia presencial",
+                    sede: "Centro Cultural Xicotepec"
+                }
+            );
+
+            registrarConferencia(
+                "miercoles",
+                "Miercoles 25",
+                3,
+                "png",
+                {
+                    titulo: "Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial",
+                    hora: "10:40 a. m. - 11:30 a. m.",
+                    ponente: "Ing. Sergio Cruz Molina",
+                    modalidad: "Conferencia presencial",
+                    sede: "Centro Cultural Xicotepec"
+                }
+            );
+
+            registrarConferencia(
+                "miercoles",
+                "Miercoles 25",
+                4,
+                "png",
+                {
+                    titulo: "Machine Learning: aplicaciones en la salud",
+                    hora: "12:00 p. m. - 12:50 p. m.",
+                    ponente: "Dra. Abril Valeria Uriarte Arcia",
+                    modalidad: "Conferencia presencial",
+                    sede: "Centro Cultural Xicotepec"
+                }
+            );
+
+            registrarConferencia(
+                "miercoles",
+                "Miercoles 25",
+                5,
+                "jpeg",
+                {
+                    titulo: "La transición hacia el diagnóstico Médico Aumentado por IA",
+                    hora: "12:50 p. m. - 01:40 p. m.",
+                    ponente: "Dr. Antonio Alarcón Paredes",
+                    modalidad: "Conferencia presencial",
+                    sede: "Centro Cultural Xicotepec"
+                }
+            );
+
+            registrarConferencia(
+                "miercoles",
+                "Miercoles 25",
+                6,
+                "png",
+                {
+                    titulo: "Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva",
+                    hora: "01:40 p. m. - 02:30 p. m.",
+                    ponente: "Dr. Elías Jesús Ventura Molina",
+                    modalidad: "Conferencia presencial",
+                    sede: "Centro Cultural Xicotepec",
+                    cancelada: true,
+                    motivo: "La conferencia no se llevó a cabo debido a inconvenientes técnicos."
+                }
+            );
+
+
+       
+/* JUEVES 26 */
+
+actividades.push({
+
+    id: "jueves-taller",
+    dia: "jueves",
+    numero: 1,
+
+    titulo: "Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python — Partes I y II",
+
+    hora: "08:00 a. m. - 10:00 a. m. | 11:00 a. m. - 01:00 p. m. (por confirmar)",
+
+    ponente: "M.C.I.C. Alan Carlos Curiel Consuelos; M.C.C. Antonello Garibaldi Rodríguez; D.C.C. Emmanuel Alejandro Ruiz Fonseca",
+
+    modalidad: "Taller presencial",
+
+    sede: "Laboratorio 1",
+
+    cancelada: false,
+
+    motivo: "",
+
+    comentario: "",
+
+    imagenes: [
+
+        {
+            ruta: "./Jueves 26/EvidenciaTaller.png",
+            nombre: "Evidencia del taller"
+        },
+
+        {
+            ruta: "./Jueves 26/InformaciónTallerP1.png",
+            nombre: "Información del taller — Parte I"
+        },
+
+        {
+            ruta: "./Jueves 26/InformaciónTallerP2.png",
+            nombre: "Información del taller — Parte II"
+        }
+
+    ]
+
+});
+
+
+       
+                /* VIERNES 27 */
+
+                registrarConferencia(
+                    "viernes",
+                    "Viernes 27",
+                    1,
+                    "png",
+                    {
+                        titulo: "Si todo está saliendo bien, algo estás haciendo mal",
+                        hora: "09:00 a. m. - 10:30 a. m.",
+                        ponente: "Rafa Carbajal",
+                        modalidad: "Conferencia magistral",
+                        sede: "Cancha techada",
+                        cancelada: true,
+                        motivo: "La conferencia magistral no se realizó debido a motivos familiares del ponente."
+                    }
+                );
+
+                registrarConferencia(
+                    "viernes",
+                    "Viernes 27",
+                    2,
+                    "jpeg",
+                    {
+                        titulo: "Conferencia sobre resistencia",
+                        hora: "10:30 a. m. - 11:00 a. m.",
+                        ponente: "Atleta Duilio Jared Carrillo González",
+                        modalidad: "Conferencia magistral",
+                        sede: "Cancha techada"
+                    }
+                );
+
+                registrarConferencia(
+                    "viernes",
+                    "Viernes 27",
+                    3,
+                    "png",
+                    {
+                        titulo: "¿IA-tu sabes?",
+                        hora: "11:00 a. m. - 11:30 a. m.",
+                        ponente: "L.S.C.A. Raúl Eduardo Gonzalez Argote",
+                        modalidad: "Conferencia magistral",
+                        sede: "Cancha techada"
+                    }
+                );
+
+                registrarConferencia(
+                    "viernes",
+                    "Viernes 27",
+                    4,
+                    "png",
+                    {
+                        titulo: "Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA",
+                        hora: "11:30 a. m. - 12:00 p. m.",
+                        ponente: "Ing. Fernando Alberto Aguilar Cano",
+                        modalidad: "Conferencia magistral",
+                        sede: "Cancha techada"
+                    }
+                );
+
+                registrarConferencia(
+                    "viernes",
+                    "Viernes 27",
+                    5,
+                    "jpeg",
+                    {
+                        titulo: "¿De qué escuela vienes?",
+                        hora: "12:45 p. m. - 01:30 p. m.",
+                        ponente: "I.T.I.C. Rodolfo J. Cuevas Cabrera",
+                        modalidad: "Conferencia magistral",
+                        sede: "Cancha techada"
+                    }
+                );
+
+                registrarConferencia(
+                    "viernes",
+                    "Viernes 27",
+                    6,
+                    "png",
+                    {
+                        titulo: "Del Código al Dato: Construyendo la Tecnología del Futuro",
+                        hora: "01:30 p. m. - 02:15 p. m.",
+                        ponente: "Ing. Uriel Arturo Leal Romero",
+                        modalidad: "Conferencia magistral",
+                        sede: "Cancha techada"
+                    }
+                );
+
+                registrarConferencia(
+                    "viernes",
+                    "Viernes 27",
+                    7,
+                    "png",
+                    {
+                        titulo: "Más Allá del Producto: Personas, Procesos e Innovación",
+                        hora: "02:15 p. m. - 03:00 p. m.",
+                        ponente: "I.T.I.C. Edith Calva Pacheco",
+                        modalidad: "Conferencia magistral",
+                        sede: "Cancha techada"
+                    }
+                );
+
+                registrarConferencia(
+                    "viernes",
+                    "Viernes 27",
+                    8,
+                    "png",
+                    {
+                        titulo: "Ecosistemas Digitales",
+                        hora: "03:00 p. m. - 03:45 p. m.",
+                        ponente: "M.B.A. Perla Salcedo Sánchez",
+                        modalidad: "Conferencia magistral",
+                        sede: "Cancha techada"
+                    }
+                );
+
+
+        /* =========================================
+           03. ALMACENAMIENTO DE REFLEXIONES
+        ========================================= */
+
+        const CLAVE = "next2026_marianna_240174_publicado_v1";
+
+        // Reflexiones publicadas: respaldo definitivo del congreso.
+        const REFLEXIONES_PUBLICADAS = {
+            "actividades": {
+                "viernes-2": {
+                    "aprendizaje": "Reflexioné sobre la importancia de la disciplina, la constancia y el esfuerzo personal para alcanzar nuestros objetivos, incluso cuando se presentan dificultades.",
+                    "interes": "Me llamó la atención la relación entre la preparación deportiva, la motivación personal y la capacidad de superar obstáculos.",
+                    "meta": "Ser más disciplinada con mis actividades académicas, organizar mejor mi tiempo y mantener el compromiso con mis metas profesionales."
+                },
+                "viernes-3": {
+                    "aprendizaje": "Comprendí que la inteligencia artificial forma parte de nuestra vida cotidiana y puede facilitar diversas actividades cuando se utiliza correctamente.",
+                    "interes": "Me interesó conocer las posibilidades que ofrece la inteligencia artificial para resolver problemas y mejorar la manera en que realizamos nuestras tareas.",
+                    "meta": "Explorar diferentes herramientas de inteligencia artificial y utilizarlas como apoyo en mis actividades escolares, verificando siempre la información que generan."
+                },
+                "lunes-1": {
+                    "aprendizaje": "Comprendí la importancia del procesamiento del lenguaje natural para que los sistemas informáticos puedan interpretar el lenguaje humano y facilitar la comunicación con la inteligencia artificial.",
+                    "interes": "Me llamó la atención cómo la inteligencia artificial puede interpretar palabras, expresiones y diferentes contextos del idioma español.",
+                    "meta": "Me gustaría explorar herramientas de procesamiento del lenguaje natural para desarrollar aplicaciones que faciliten la búsqueda de información."
+                },
+                "lunes-2": {
+                    "aprendizaje": "Entendí que el desarrollo de soluciones con inteligencia artificial debe considerar la ética, la inclusión y la transparencia para evitar resultados injustos.",
+                    "interes": "Me interesó conocer cómo los sesgos presentes en los datos pueden afectar las decisiones de los sistemas de inteligencia artificial.",
+                    "meta": "Procurar utilizar datos confiables y diversos en mis proyectos académicos, considerando la responsabilidad y la igualdad de oportunidades."
+                },
+                "lunes-3": {
+                    "aprendizaje": "Comprendí que la inteligencia artificial está transformando el entorno laboral y que es importante mantener nuestros conocimientos actualizados.",
+                    "interes": "Me llamó la atención el potencial de los modelos de lenguaje y los agentes inteligentes para facilitar diferentes actividades profesionales.",
+                    "meta": "Aprender a utilizar herramientas de inteligencia artificial de manera responsable para mejorar mi productividad y mis habilidades tecnológicas."
+                },
+                "lunes-4": {
+                    "aprendizaje": "Comprendí que la seguridad informática no depende únicamente de la tecnología, sino también del comportamiento y las decisiones de las personas.",
+                    "interes": "Me interesaron los riesgos de la manipulación psicológica y las técnicas de engaño utilizadas para obtener información personal.",
+                    "meta": "Fortalecer mis hábitos de seguridad digital, verificar la autenticidad de los mensajes y proteger mi información personal."
+                },
+                "lunes-5": {
+                    "aprendizaje": "Reflexioné sobre la importancia de combinar los conocimientos tecnológicos con la responsabilidad y la innovación para desarrollar soluciones útiles.",
+                    "interes": "Me llamó la atención la relación entre el emprendimiento tecnológico y el uso responsable de la inteligencia artificial.",
+                    "meta": "Desarrollar mis habilidades profesionales y explorar ideas de proyectos que respondan a necesidades reales de las personas."
+                },
+                "lunes-6": {
+                    "aprendizaje": "Comprendí que la inteligencia artificial puede ser una herramienta de apoyo durante el desarrollo de software, facilitando diferentes etapas de trabajo.",
+                    "interes": "Me interesó el uso de la inteligencia artificial para apoyar la programación, detectar errores y mejorar la calidad del código.",
+                    "meta": "Utilizar herramientas de inteligencia artificial en mis prácticas de programación, verificando siempre los resultados y comprendiendo el código generado."
+                },
+                "lunes-7": {
+                    "aprendizaje": "Comprendí que la inteligencia artificial y la robótica pueden combinarse para permitir que los dispositivos interpreten instrucciones y aprendan mediante demostraciones.",
+                    "interes": "Me llamó la atención la posibilidad de controlar robots mediante instrucciones en lenguaje natural.",
+                    "meta": "Investigar los fundamentos de la robótica y la automatización para ampliar mis conocimientos sobre las aplicaciones de la inteligencia artificial."
+                },
+                "lunes-8": {
+                    "aprendizaje": "Comprendí que organizar, procesar y analizar los datos permite obtener información útil para tomar decisiones mejor fundamentadas.",
+                    "interes": "Me interesó cómo la información almacenada en las bases de datos puede transformarse en indicadores que ayuden a resolver problemas.",
+                    "meta": "Mejorar mis habilidades en SQL, análisis de información y visualización de datos para aplicarlas en mis proyectos académicos."
+                },
+                "martes-1": {
+                    "aprendizaje": "Comprendí que una actitud positiva y la confianza en uno mismo pueden ayudarnos a superar las dificultades y continuar trabajando por nuestros objetivos.",
+                    "interes": "Me llamó la atención la importancia de la motivación personal y la perseverancia para enfrentar los retos de la vida cotidiana.",
+                    "meta": "Mantener una actitud positiva durante mi formación profesional, aprender de mis errores y no rendirme ante las dificultades que se presenten en mis proyectos."
+                },
+                "miercoles-1": {
+                    "aprendizaje": "Comprendí que la inteligencia artificial puede utilizarse para analizar los movimientos del cuerpo humano y contribuir al desarrollo de soluciones tecnológicas en el área de la salud.",
+                    "interes": "Me llamó la atención cómo los ambientes virtuales y el análisis de movimientos pueden ayudar a identificar dificultades en la movilidad de las personas.",
+                    "meta": "Investigar cómo se pueden combinar la programación, el análisis de datos y la inteligencia artificial para desarrollar aplicaciones que beneficien a las personas."
+                },
+                "miercoles-2": {
+                    "aprendizaje": "Comprendí que la inteligencia artificial continúa evolucionando y tiene aplicaciones en diferentes sectores, por lo que es importante conocer sus avances y limitaciones.",
+                    "interes": "Me interesó conocer el impacto que tiene la inteligencia artificial en la actualidad y las oportunidades que puede ofrecer a los futuros profesionales de la tecnología.",
+                    "meta": "Mantenerme actualizada sobre las nuevas herramientas de inteligencia artificial y aprender a utilizarlas de forma responsable en mis actividades académicas."
+                },
+                "miercoles-3": {
+                    "aprendizaje": "Comprendí la importancia de proteger los sistemas informáticos y la información digital ante las nuevas amenazas que surgen con los avances tecnológicos.",
+                    "interes": "Me llamó la atención cómo la inteligencia artificial puede utilizarse tanto para fortalecer la seguridad informática como para generar nuevos riesgos digitales.",
+                    "meta": "Mejorar mis conocimientos sobre ciberseguridad e implementar buenas prácticas de protección de datos en mis proyectos de software y bases de datos."
+                },
+                "miercoles-4": {
+                    "aprendizaje": "Comprendí que el aprendizaje automático permite identificar patrones en grandes cantidades de datos y puede servir como herramienta de apoyo para los profesionales de la salud.",
+                    "interes": "Me interesó la posibilidad de utilizar modelos de aprendizaje automático para analizar información médica y contribuir a la detección de enfermedades.",
+                    "meta": "Aprender los fundamentos de Machine Learning y practicar con conjuntos de datos para comprender cómo funcionan los modelos de clasificación y predicción."
+                },
+                "miercoles-5": {
+                    "aprendizaje": "Comprendí que la inteligencia artificial puede complementar los conocimientos de los médicos y facilitar el análisis de información, sin sustituir el criterio de los especialistas.",
+                    "interes": "Me llamó la atención cómo las herramientas tecnológicas pueden contribuir al análisis de datos médicos y apoyar la toma de decisiones en el diagnóstico de enfermedades.",
+                    "meta": "Explorar el desarrollo de sistemas inteligentes que faciliten el manejo de información, considerando siempre la privacidad, la ética y la seguridad de los datos."
+                },
+                "jueves-taller": {
+                    "aprendizaje": "Comprendí la importancia de formular instrucciones claras y precisas para obtener mejores respuestas de la inteligencia artificial. También conocí las posibilidades de integrar modelos de lenguaje en aplicaciones desarrolladas con Python.",
+                    "interes": "Me llamó la atención cómo la ingeniería de prompts permite mejorar la interacción con la inteligencia artificial y cómo los modelos de lenguaje pueden utilizarse para automatizar tareas y desarrollar aplicaciones más funcionales.",
+                    "meta": "Me gustaría fortalecer mis conocimientos de Python y practicar la creación de prompts efectivos para incorporar herramientas de inteligencia artificial en mis proyectos escolares, facilitando la programación y la resolución de problemas."
+                },
+                "viernes-4": {
+                    "aprendizaje": "Comprendí que los asistentes de inteligencia artificial pueden complementar el aprendizaje de la programación y facilitar la comprensión de conceptos y algoritmos.",
+                    "interes": "Me llamó la atención cómo los copilotos de inteligencia artificial pueden apoyar a los estudiantes durante la escritura y revisión de código.",
+                    "meta": "Utilizar asistentes de programación como herramientas de aprendizaje, procurando comprender cada solución y desarrollar mi propio razonamiento lógico."
+                },
+                "viernes-5": {
+                    "aprendizaje": "Reflexioné sobre la importancia de aprovechar mi formación académica y reconocer que mi preparación profesional también depende de mi esfuerzo, iniciativa y disposición para aprender.",
+                    "interes": "Me interesó la relación entre la formación universitaria, las habilidades personales y las oportunidades de crecimiento profesional.",
+                    "meta": "Aprovechar las oportunidades que me brinda mi universidad, fortalecer mis conocimientos y participar en actividades que complementen mi preparación profesional."
+                },
+                "viernes-6": {
+                    "aprendizaje": "Comprendí que la programación y la gestión de datos son elementos fundamentales para desarrollar soluciones tecnológicas eficientes y responder a las necesidades actuales.",
+                    "interes": "Me llamó la atención la conexión entre el desarrollo de software, las bases de datos y el aprovechamiento de la información para crear nuevas soluciones.",
+                    "meta": "Fortalecer mis habilidades en programación y bases de datos para desarrollar aplicaciones que permitan almacenar, procesar y consultar información de manera eficiente."
+                },
+                "viernes-7": {
+                    "aprendizaje": "Comprendí que el desarrollo de un producto tecnológico no depende únicamente de la programación, sino también del trabajo en equipo, la organización y la comprensión de las necesidades de los usuarios.",
+                    "interes": "Me interesó conocer la importancia de las personas y los procesos dentro de la innovación y el desarrollo de soluciones tecnológicas.",
+                    "meta": "Mejorar mi comunicación y colaboración con mis compañeros, considerando las necesidades del usuario y una buena organización durante el desarrollo de proyectos."
+                },
+                "viernes-8": {
+                    "aprendizaje": "Comprendí que los ecosistemas digitales permiten conectar personas, plataformas, servicios y tecnologías para facilitar el intercambio de información y generar nuevas oportunidades.",
+                    "interes": "Me llamó la atención cómo diferentes herramientas y servicios digitales pueden integrarse para mejorar los procesos y contribuir a la transformación tecnológica.",
+                    "meta": "Explorar servicios en la nube, plataformas digitales y herramientas de integración que pueda utilizar para desarrollar proyectos tecnológicos más completos y funcionales."
+                }
+            },
+            "final": {
+                "conclusion": "Durante el Congreso NEXT 2026 tuve la oportunidad de ampliar mis conocimientos sobre diferentes áreas de la tecnología, como la inteligencia artificial, la programación, la ciberseguridad, el análisis de datos, la robótica y la innovación digital. Comprendí cómo estas tecnologías pueden aplicarse en distintos sectores, como la educación, la salud y el desarrollo de software, para resolver problemas y mejorar la calidad de vida de las personas.\n\nAdemás, las conferencias me permitieron reflexionar sobre la importancia de la disciplina, la perseverancia, el trabajo en equipo y la confianza en uno mismo. Esta experiencia me motivó a continuar preparándome profesionalmente, mantenerme actualizada y reconocer que, como estudiante de Ingeniería en Tecnologías de la Información e Innovación Digital, es fundamental desarrollar tanto habilidades técnicas como personales.",
+                "interes": "Uno de los temas que más llamó mi atención fue la inteligencia artificial y sus diferentes aplicaciones, especialmente en el desarrollo de software, la seguridad informática, la educación y el diagnóstico médico. También me pareció interesante conocer cómo el análisis de datos y el aprendizaje automático pueden contribuir a la toma de decisiones y a la solución de problemas reales.\n\nOtra de las actividades que más despertó mi interés fue el taller de Ingeniería de Prompts y LLMs, debido a la posibilidad de integrar modelos de lenguaje en aplicaciones desarrolladas con Python. Asimismo, considero importantes las conferencias sobre motivación personal, innovación, trabajo en equipo y ecosistemas digitales, ya que me permitieron reflexionar sobre las habilidades necesarias para desenvolverme en el ámbito profesional.",
+                "meta": "Mi meta personal es continuar fortaleciendo mis conocimientos en programación, bases de datos, inteligencia artificial, ciberseguridad y tecnologías en la nube, aplicando lo aprendido durante el congreso en mis próximos proyectos académicos y profesionales.\n\nTambién quiero mejorar mi capacidad para resolver problemas, trabajar en equipo, comunicar mis ideas y adaptarme a los cambios tecnológicos. Me propongo ser más constante y disciplinada en mi aprendizaje, explorar nuevas herramientas, realizar cursos y certificaciones que complementen mi formación, y aprovechar las oportunidades que contribuyan a mi crecimiento.\n\nAspiro a convertirme en una profesionista capaz de desarrollar soluciones tecnológicas innovadoras, eficientes, seguras y responsables que generen un impacto positivo en la sociedad."
+            }
+        };
+
+        let datosGuardados = JSON.parse(JSON.stringify(REFLEXIONES_PUBLICADAS));
+
+        const camposReflexion = [
+
+            {
+                id: "aprendizaje",
+                corto: "Aprendizaje",
+                titulo: "¿Qué aprendí?"
+            },
+
+            {
+                id: "interes",
+                corto: "Interés",
+                titulo: "¿Qué llamó mi atención?"
+            },
+
+            {
+                id: "meta",
+                corto: "Aplicación",
+                titulo: "¿Cómo lo puedo aplicar?"
+            }
+
+        ];
+
+        function validarRespaldo(datos) {
+
+            if (
+                !datos ||
+                typeof datos !== "object" ||
+                !datos.actividades ||
+                typeof datos.actividades !== "object" ||
+                Array.isArray(datos.actividades) ||
+                !datos.final ||
+                typeof datos.final !== "object" ||
+                Array.isArray(datos.final)
+            ) {
+
+                return false;
+
+            }
+
+            const campos = ["aprendizaje", "interes", "meta"];
+
+            const actividadesValidas = Object.entries(
+                datos.actividades
+            ).every(([id, reflexion]) => {
+
+                return actividades.some(a => a.id === id) &&
+                    reflexion &&
+                    typeof reflexion === "object" &&
+                    campos.every(campo =>
+                        typeof reflexion[campo] === "string"
+                    );
+
+            });
+
+            const finalValido = [
+                "conclusion",
+                "interes",
+                "meta"
+            ].every(campo =>
+
+                datos.final[campo] === undefined ||
+                typeof datos.final[campo] === "string"
+
+            );
+
+            return actividadesValidas && finalValido;
+        }
+
+        try {
+
+            const anterior = JSON.parse(
+                localStorage.getItem(CLAVE) || "null"
+            );
+
+            if (validarRespaldo(anterior)) {
+
+                datosGuardados = {
+                    actividades: { ...datosGuardados.actividades, ...anterior.actividades },
+                    final: { ...datosGuardados.final, ...anterior.final }
+                };
+
+            }
+
+        } catch (error) {
+
+            console.warn(
+                "No se recuperaron las reflexiones.",
+                error
+            );
+
+        }
+
+        function guardarDatos() {
+
+            try {
+
+                localStorage.setItem(
+                    CLAVE,
+                    JSON.stringify(datosGuardados)
+                );
+
+                return true;
+
+            } catch (error) {
+
+                alert(
+                    "No fue posible guardar en este navegador. " +
+                    "Descarga un respaldo para conservar tus reflexiones."
+                );
+
+                return false;
+
+            }
+        }
+
+        function escapar(texto) {
+
+            return String(texto ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+
+        }
+
+        function reflexionDe(id) {
+
+            return datosGuardados.actividades[id] || {
+
+                aprendizaje: "",
+                interes: "",
+                meta: ""
+
+            };
+        }
+
+        /* =========================================
+           04. CREAR TARJETAS
+        ========================================= */
+
+        function crearTarjeta(actividad) {
+
+            const reflexion = reflexionDe(actividad.id);
+
+            const galeria = actividad.imagenes.map(
+                (imagen, indice) => `
+
+                <figure class="imagen-tarjeta">
+
+                    <button
+                        class="imagen-boton"
+                        type="button"
+                        data-imagen="${indice}"
+                        aria-label="Ampliar ${escapar(imagen.nombre)}"
+                    >
+
+                        <img
+                            src="${encodeURI(imagen.ruta)}"
+                            alt="${escapar(imagen.nombre)}"
+                            loading="lazy"
+                        >
+
+                    </button>
+
+                    <figcaption>
+                        ${escapar(imagen.nombre)}
+                    </figcaption>
+
+                </figure>
+
+            `).join("");
+
+            const pestanas = camposReflexion.map(
+                (campo, indice) => `
+
+                <button
+                    type="button"
+                    class="pestana ${indice === 0 ? "activa" : ""}"
+                    data-pestana="${campo.id}"
+                    aria-pressed="${indice === 0}"
+                >
+                    ${campo.corto}
+                </button>
+
+            `).join("");
+
+            const reflexiones = camposReflexion.map(
+                (campo, indice) => `
+
+                <div
+                    class="reflexion-contenido"
+                    data-panel="${campo.id}"
+                    ${indice !== 0 ? "hidden" : ""}
+                >
+
+                    <strong>${campo.titulo}</strong>
+
+                    <p class="reflexion-texto ${reflexion[campo.id] ? "" : "pendiente"}">${escapar(
+                        reflexion[campo.id] ||
+                        "Reflexión pendiente de completar."
+                    )}</p>
+
+                </div>
+
+            `).join("");
+
+            const editor = camposReflexion.map(campo => `
+
+                <label for="${actividad.id}-${campo.id}">
+                    ${campo.titulo}
+                </label>
+
+                <textarea
+                    id="${actividad.id}-${campo.id}"
+                    data-campo="${campo.id}"
+                    placeholder="Escribe tu reflexión personal..."
+                >${escapar(reflexion[campo.id])}</textarea>
+
+            `).join("");
+
+            return `
+
+                <article
+                    class="actividad ${actividad.cancelada ? "cancelada" : ""}"
+                    data-id="${actividad.id}"
+                    data-dia="${actividad.dia}"
+                >
+
+                    <div class="actividad-franja"></div>
+
+                    <div class="actividad-contenido">
+
+                        <div class="actividad-superior">
+
+                            <span class="horario">
+                                ${escapar(actividad.hora)}
+                            </span>
+
+                            <span class="estado ${actividad.cancelada ? "cancelado" : ""}">
+
+                                ${actividad.cancelada
+                                    ? "No realizada"
+                                    : "Con evidencia"}
+
+                            </span>
+
+                        </div>
+
+                        <h4>
+                            ${escapar(actividad.titulo)}
+                        </h4>
+
+                        <p class="ponente">
+                            ${actividad.dia === "jueves" ? "Talleristas" : "Ponente"}: ${escapar(actividad.ponente)}
+                        </p>
+                        ${actividad.modalidad || actividad.sede ? `<p class="nota">${escapar([actividad.modalidad, actividad.sede].filter(Boolean).join(" · "))}</p>` : ""}
+
+                        ${actividad.cancelada ? `
+
+                            <div class="aviso">
+
+                                <strong>
+                                    Actividad no realizada
+                                </strong>
+
+                                <p>${escapar(actividad.motivo)}</p>
+
+                                <a
+                                    href="${encodeURI(actividad.comentario)}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    Consultar comentario registrado
+                                </a>
+
+                            </div>
+
+                        ` : ""}
+
+                        <h5 class="subtitulo">
+                            ${actividad.cancelada
+                                ? "Información del programa"
+                                : "Evidencias de participación"}
+                        </h5>
+
+                        <div class="galeria">
+                            ${galeria}
+                        </div>
+
+                        ${actividad.cancelada ? "" : `
+
+                            <section class="reflexiones">
+
+                                <h5>
+                                    Mi aprendizaje de la actividad
+                                </h5>
+
+                                <div class="pestanas">
+                                    ${pestanas}
+                                </div>
+
+                                ${reflexiones}
+
+                                <div class="reflexion-acciones">
+
+                                    <button
+                                        class="boton boton-claro"
+                                        type="button"
+                                        data-editar
+                                    >
+                                        Editar reflexión
+                                    </button>
+
+                                </div>
+
+                                <div class="editor" hidden>
+
+                                    ${editor}
+
+                                    <div class="editor-botones">
+
+                                        <button
+                                            class="boton boton-verde"
+                                            type="button"
+                                            data-guardar
+                                        >
+                                            Guardar
+                                        </button>
+
+                                        <button
+                                            class="boton boton-claro"
+                                            type="button"
+                                            data-cancelar
+                                        >
+                                            Cancelar
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+                        `}
+
+                    </div>
+
+                </article>
+
+            `;
+        }
+
+        /* =========================================
+           05. MOSTRAR LAS JORNADAS
+        ========================================= */
+
+        function mostrarActividades() {
+
+            document.getElementById(
+                "listaActividades"
+            ).innerHTML = jornadas.map(jornada => {
+
+                const registros = actividades.filter(
+                    actividad => actividad.dia === jornada.id
+                );
+
+                return `
+
+                    <section
+                        class="jornada"
+                        data-jornada="${jornada.id}"
+                    >
+
+                        <div class="jornada-titulo">
+
+                            <div class="jornada-fecha">
+
+                                <div class="fecha-numero">
+
+                                    <strong>${jornada.fecha}</strong>
+
+                                    <small>NOV</small>
+
+                                </div>
+
+                                <div>
+
+                                    <h3>${jornada.nombre}</h3>
+
+                                    <div class="jornada-subtitulo">
+                                        ${jornada.descripcion}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <span class="cantidad"
+                                  data-cantidad>
+
+                                ${registros.length} registros
+
+                            </span>
+
+                        </div>
+
+                        ${registros.map(crearTarjeta).join("")}
+
+                    </section>
+
+                `;
+
+            }).join("");
+
+            document.querySelectorAll(
+                ".imagen-tarjeta img"
+            ).forEach(imagen => {
+
+                function mostrarError() {
+
+                    const boton = imagen.closest(".imagen-boton");
+
+                    if (!boton) return;
+
+                    const aviso = document.createElement("p");
+
+                    aviso.className = "imagen-error";
+
+                    aviso.textContent =
+                        "No se pudo cargar esta imagen. " +
+                        "Revisa la ruta del archivo.";
+
+                    boton.replaceWith(aviso);
+                }
+
+                imagen.addEventListener("error", mostrarError);
+
+                if (imagen.complete && imagen.naturalWidth === 0) {
+
+                    mostrarError();
+
+                }
+
+            });
+
+            aplicarFiltros();
+
+        }
+
+        /* =========================================
+           06. BUSCADOR Y FILTROS
+        ========================================= */
+
+        let diaSeleccionado = "todos";
+
+        function normalizar(texto) {
+
+            return String(texto)
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .trim();
+
+        }
+
+        function aplicarFiltros() {
+
+            const texto = normalizar(
+                document.getElementById("buscador").value
+            );
+
+            let visibles = 0;
+
+            document.querySelectorAll(
+                ".actividad"
+            ).forEach(tarjeta => {
+
+                const actividad = actividades.find(
+                    a => a.id === tarjeta.dataset.id
+                );
+
+                const contenido = normalizar(
+
+                    actividad.titulo + " " +
+                    actividad.ponente + " " +
+                    actividad.hora + " " +
+                    actividad.motivo
+
+                );
+
+                const coincideTexto =
+                    contenido.includes(texto);
+
+                const coincideDia =
+                    diaSeleccionado === "todos" ||
+                    actividad.dia === diaSeleccionado;
+
+                tarjeta.hidden =
+                    !(coincideTexto && coincideDia);
+
+                if (!tarjeta.hidden) {
+
+                    visibles++;
+
+                }
+
+            });
+
+            document.querySelectorAll(
+                ".jornada"
+            ).forEach(jornada => {
+
+                const cantidad = jornada.querySelectorAll(
+                    ".actividad:not([hidden])"
+                ).length;
+
+                jornada.hidden = cantidad === 0;
+
+                jornada.querySelector(
+                    "[data-cantidad]"
+                ).textContent =
+                    `${cantidad} de ${jornada.querySelectorAll(".actividad").length}`;
+
+            });
+
+            document.getElementById(
+                "contador"
+            ).textContent =
+                `Mostrando ${visibles} de ${actividades.length} registros`;
+
+            document.getElementById(
+                "sinResultados"
+            ).hidden = visibles !== 0;
+
+        }
+
+        document.getElementById(
+            "buscador"
+        ).addEventListener("input", aplicarFiltros);
+
+        document.querySelectorAll(
+            ".dia-boton"
+        ).forEach(boton => {
+
+            boton.addEventListener("click", () => {
+
+                diaSeleccionado = boton.dataset.dia;
+
+                document.querySelectorAll(
+                    ".dia-boton"
+                ).forEach(b => {
+
+                    const activo = b === boton;
+
+                    b.classList.toggle("activo", activo);
+
+                    b.setAttribute("aria-pressed", activo);
+
+                });
+
+                aplicarFiltros();
+
+            });
+
+        });
+
+        document.getElementById(
+            "limpiarBusqueda"
+        ).addEventListener("click", () => {
+
+            document.getElementById("buscador").value = "";
+
+            document.querySelector(
+                '[data-dia="todos"]'
+            ).click();
+
+        });
+
+        /* =========================================
+           07. EDITAR REFLEXIONES
+        ========================================= */
+
+        document.getElementById(
+            "listaActividades"
+        ).addEventListener("click", evento => {
+
+            const boton = evento.target.closest("button");
+
+            if (!boton) return;
+
+            const tarjeta = boton.closest(".actividad");
+
+            if (!tarjeta) return;
+
+            const id = tarjeta.dataset.id;
+
+            if (boton.hasAttribute("data-imagen")) {
+
+                abrirImagen(
+                    id,
+                    Number(boton.dataset.imagen)
+                );
+
+            }
+
+            if (boton.hasAttribute("data-pestana")) {
+
+                tarjeta.querySelectorAll(
+                    ".pestana"
+                ).forEach(pestana => {
+
+                    const activa = pestana === boton;
+
+                    pestana.classList.toggle("activa", activa);
+
+                    pestana.setAttribute("aria-pressed", activa);
+
+                });
+
+                tarjeta.querySelectorAll(
+                    "[data-panel]"
+                ).forEach(panel => {
+
+                    panel.hidden =
+                        panel.dataset.panel !==
+                        boton.dataset.pestana;
+
+                });
+
+            }
+
+            if (boton.hasAttribute("data-editar")) {
+
+                const editor = tarjeta.querySelector(".editor");
+
+                editor.hidden = !editor.hidden;
+
+                if (!editor.hidden) {
+
+                    editor.querySelector("textarea").focus();
+
+                }
+
+            }
+
+            if (boton.hasAttribute("data-cancelar")) {
+
+                const reflexion = reflexionDe(id);
+
+                tarjeta.querySelectorAll(
+                    "[data-campo]"
+                ).forEach(campo => {
+
+                    campo.value =
+                        reflexion[campo.dataset.campo];
+
+                });
+
+                tarjeta.querySelector(".editor").hidden = true;
+
+            }
+
+            if (boton.hasAttribute("data-guardar")) {
+
+                const nuevaReflexion = {};
+
+                tarjeta.querySelectorAll(
+                    "[data-campo]"
+                ).forEach(campo => {
+
+                    nuevaReflexion[campo.dataset.campo] =
+                        campo.value.trim();
+
+                });
+
+                datosGuardados.actividades[id] =
+                    nuevaReflexion;
+
+                const guardado = guardarDatos();
+
+                tarjeta.querySelectorAll(
+                    "[data-panel]"
+                ).forEach(panel => {
+
+                    const texto =
+                        nuevaReflexion[panel.dataset.panel];
+
+                    const parrafo = panel.querySelector(
+                        ".reflexion-texto"
+                    );
+
+                    parrafo.textContent = texto ||
+                        "Reflexión pendiente de completar.";
+
+                    parrafo.classList.toggle(
+                        "pendiente", !texto
+                    );
+
+                });
+
+                tarjeta.querySelector(".editor").hidden = true;
+
+                if (guardado) {
+
+                    boton.closest(".actividad")
+                        .querySelector("[data-editar]")
+                        .focus();
+
+                }
+
+            }
+
+        });
+
+        /* =========================================
+           08. AMPLIAR IMÁGENES
+        ========================================= */
+
+        const visor = document.getElementById("visor");
+
+        let galeriaActual = [];
+
+        let imagenActual = 0;
+
+        let elementoAnterior = null;
+
+        function abrirImagen(id, indice) {
+
+            const actividad = actividades.find(
+                a => a.id === id
+            );
+
+            if (!actividad) return;
+
+            galeriaActual = actividad.imagenes;
+
+            imagenActual = indice;
+
+            elementoAnterior = document.activeElement;
+
+            actualizarVisor();
+
+            visor.showModal();
+
+        }
+
+        function actualizarVisor() {
+
+            const imagen = galeriaActual[imagenActual];
+
+            if (!imagen) return;
+
+            document.getElementById(
+                "imagenAmpliada"
+            ).src = encodeURI(imagen.ruta);
+
+            document.getElementById(
+                "imagenAmpliada"
+            ).alt = imagen.nombre;
+
+            document.getElementById(
+                "tituloImagen"
+            ).textContent =
+                `${imagen.nombre} · ${imagenActual + 1} de ${galeriaActual.length}`;
+
+            document.getElementById(
+                "anteriorImagen"
+            ).disabled = galeriaActual.length <= 1;
+
+            document.getElementById(
+                "siguienteImagen"
+            ).disabled = galeriaActual.length <= 1;
+
+        }
+
+        function cambiarImagen(paso) {
+
+            if (!galeriaActual.length) return;
+
+            imagenActual = (
+
+                imagenActual +
+                paso +
+                galeriaActual.length
+
+            ) % galeriaActual.length;
+
+            actualizarVisor();
+
+        }
+
+        document.getElementById(
+            "anteriorImagen"
+        ).addEventListener("click", () => cambiarImagen(-1));
+
+        document.getElementById(
+            "siguienteImagen"
+        ).addEventListener("click", () => cambiarImagen(1));
+
+        document.getElementById(
+            "cerrarVisor"
+        ).addEventListener("click", () => visor.close());
+
+        visor.addEventListener("click", evento => {
+
+            if (evento.target === visor) {
+
+                visor.close();
+
+            }
+
+        });
+
+        visor.addEventListener("close", () => {
+
+            elementoAnterior?.focus();
+
+        });
+
+        document.addEventListener("keydown", evento => {
+
+            if (!visor.open) return;
+
+            if (evento.key === "ArrowLeft") {
+
+                cambiarImagen(-1);
+
+            }
+
+            if (evento.key === "ArrowRight") {
+
+                cambiarImagen(1);
+
+            }
+
+        });
+
+        /* =========================================
+           09. REFLEXIÓN GENERAL
+        ========================================= */
+
+        function cargarReflexionFinal() {
+
+            document.getElementById(
+                "conclusionFinal"
+            ).value =
+                datosGuardados.final.conclusion || "";
+
+            document.getElementById(
+                "interesFinal"
+            ).value =
+                datosGuardados.final.interes || "";
+
+            document.getElementById(
+                "metaFinal"
+            ).value =
+                datosGuardados.final.meta || "";
+
+        }
+
+        function leerReflexionFinal() {
+
+            datosGuardados.final = {
+
+                conclusion: document.getElementById(
+                    "conclusionFinal"
+                ).value.trim(),
+
+                interes: document.getElementById(
+                    "interesFinal"
+                ).value.trim(),
+
+                meta: document.getElementById(
+                    "metaFinal"
+                ).value.trim()
+
+            };
+
+        }
+
+        document.getElementById(
+            "guardarFinal"
+        ).addEventListener("click", () => {
+
+            leerReflexionFinal();
+
+            const guardado = guardarDatos();
+
+            document.getElementById(
+                "mensajeGuardado"
+            ).textContent = guardado
+
+                ? "Tus reflexiones se guardaron correctamente."
+
+                : "No se pudo guardar. Descarga un respaldo.";
+
+        });
+
+        /* =========================================
+           10. DESCARGAR RESPALDO
+        ========================================= */
+
+        document.getElementById(
+            "descargarRespaldo"
+        ).addEventListener("click", () => {
+
+            leerReflexionFinal();
+
+            const archivo = new Blob(
+
+                [JSON.stringify(datosGuardados, null, 2)],
+
+                { type: "application/json" }
+
+            );
+
+            const url = URL.createObjectURL(archivo);
+
+            const enlace = document.createElement("a");
+
+            enlace.href = url;
+
+            enlace.download =
+                "Respaldo_NEXT_2026_240174.json";
+
+            document.body.appendChild(enlace);
+
+            enlace.click();
+
+            enlace.remove();
+
+            setTimeout(
+                () => URL.revokeObjectURL(url),
+                1000
+            );
+
+        });
+
+        /* =========================================
+           11. RESTAURAR RESPALDO
+        ========================================= */
+
+        document.getElementById(
+            "restaurarRespaldo"
+        ).addEventListener("click", () => {
+
+            document.getElementById(
+                "archivoRespaldo"
+            ).click();
+
+        });
+
+        document.getElementById(
+            "archivoRespaldo"
+        ).addEventListener("change", async evento => {
+
+            const archivo = evento.target.files[0];
+
+            if (!archivo) return;
+
+            try {
+
+                const contenido = JSON.parse(
+                    await archivo.text()
+                );
+
+                if (!validarRespaldo(contenido)) {
+
+                    throw new Error(
+                        "El formato del respaldo no es válido."
+                    );
+
+                }
+
+                if (!confirm(
+                    "¿Deseas reemplazar las reflexiones actuales?"
+                )) {
+
+                    return;
+
+                }
+
+                datosGuardados = {
+                    actividades: { ...REFLEXIONES_PUBLICADAS.actividades, ...contenido.actividades },
+                    final: { ...REFLEXIONES_PUBLICADAS.final, ...contenido.final }
+                };
+
+                const guardado = guardarDatos();
+
+                mostrarActividades();
+
+                cargarReflexionFinal();
+
+                alert(
+
+                    guardado
+
+                        ? "Respaldo restaurado correctamente."
+
+                        : "Respaldo cargado, pero no guardado."
+
+                );
+
+            } catch (error) {
+
+                alert(
+                    "No se pudo restaurar el archivo: " +
+                    error.message
+                );
+
+            } finally {
+
+                evento.target.value = "";
+
+            }
+
+        });
+
+        /* =========================================
+           12. IMPRESIÓN COMPLETA
+        ========================================= */
+
+        function prepararImpresion() {
+
+            const campos = [
+
+                ["conclusionFinal", "imprimirConclusion"],
+
+                ["interesFinal", "imprimirInteres"],
+
+                ["metaFinal", "imprimirMeta"]
+
+            ];
+
+            campos.forEach(([origen, destino]) => {
+
+                document.getElementById(destino).textContent =
+
+                    document.getElementById(origen).value.trim() ||
+
+                    "Reflexión pendiente de completar.";
+
+            });
+
+            document.querySelectorAll(
+                ".galeria img"
+            ).forEach(imagen => {
+
+                imagen.loading = "eager";
+
+            });
+
+        }
+
+        document.getElementById(
+            "imprimir"
+        ).addEventListener("click", async () => {
+
+            prepararImpresion();
+
+            const imagenes = Array.from(
+                document.querySelectorAll(".galeria img")
+            );
+
+            await Promise.race([
+
+                Promise.allSettled(
+                    imagenes.map(imagen => imagen.decode())
+                ),
+
+                new Promise(resolve =>
+                    setTimeout(resolve, 5000)
+                )
+
+            ]);
+
+            window.print();
+
+        });
+
+        window.addEventListener(
+            "beforeprint",
+            prepararImpresion
+        );
+
+        /* =========================================
+           13. INICIAR LA BITÁCORA
+        ========================================= */
+
+        document.getElementById(
+            "totalRealizadas"
+        ).textContent = actividades.filter(
+
+            actividad => !actividad.cancelada
+
+        ).length;
+
+        document.getElementById(
+            "totalCanceladas"
+        ).textContent = actividades.filter(
+
+            actividad => actividad.cancelada
+
+        ).length;
+
+        const rutasImagenes = new Set(
+
+            actividades.flatMap(
+                actividad =>
+                    actividad.imagenes.map(
+                        imagen => imagen.ruta
+                    )
+            )
+
+        );
+
+        document.getElementById(
+            "totalImagenes"
+        ).textContent = rutasImagenes.size;
+
+        mostrarActividades();
+
+        cargarReflexionFinal();
+
+    </script>
+
+</body>
+
+</html>
