@@ -22,8 +22,8 @@ documento no tiene animaciones.
 
 ## Verificación
 
-El inventario se contrastó contra `respaldo3Casos_211126.sql`:
-25 tablas, 197 columnas, 41 relaciones de clave foránea y 104,171 filas en el
+El inventario se contrastó contra `respaldo071226.sql`:
+25 tablas, 197 columnas, 41 relaciones de clave foránea y 118,555 filas en el
 respaldo. Los conteos son las filas incluidas en las sentencias `INSERT`; las 25 tablas tienen
 una sección de datos y las que no contienen filas se reportan como 0. No es una
 consulta en vivo.

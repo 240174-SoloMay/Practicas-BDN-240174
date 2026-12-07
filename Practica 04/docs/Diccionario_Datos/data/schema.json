@@ -4,8 +4,8 @@
   "mysqlVersion": "8.0.46",
   "charset": "utf8mb4",
   "collation": "utf8mb4_0900_ai_ci",
-  "source": "respaldo3Casos_211126.sql",
-  "sourceSha256": "8e7c159711942631c7c2decea832a786ea0db93e70df236686b022030e99f577",
+  "source": "respaldo071226.sql",
+  "sourceSha256": "01d4f775ddce9b1ddf4f1df963244f3790fff34a7edf27bce2891d45b7e92f3d",
   "notes": [
     "Estructura y conteos reconstruidos del respaldo SQL adjunto.",
     "Los conteos corresponden a filas INSERT incluidas por tabla en el respaldo; no son una consulta en vivo.",
@@ -278,7 +278,7 @@
     {
       "name": "tb_logs",
       "engine": "InnoDB",
-      "options": "ENGINE=InnoDB AUTO_INCREMENT=58541 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "options": "ENGINE=InnoDB AUTO_INCREMENT=65734 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
       "description": "Bitácora de operaciones registradas sobre tablas y filas, con usuario, tipo de operación, fecha, descripción y estado.",
       "columns": [
         {
@@ -417,7 +417,7 @@
       ],
       "foreignKeys": [],
       "group": "tb",
-      "rowCount": 53427,
+      "rowCount": 60620,
       "rowCountVerifiable": true,
       "columnCount": 8,
       "descriptionOrigin": "Redacción editorial basada en nombres, tipos y relaciones del esquema; no declarada como COMMENT en el respaldo."
@@ -828,7 +828,7 @@
     {
       "name": "tb_payment_methods",
       "engine": "InnoDB",
-      "options": "ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "options": "ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
       "description": "Catálogo de métodos de pago, con nombre, descripción, tipo de método y estado.",
       "columns": [
         {
@@ -961,7 +961,7 @@
         }
       ],
       "group": "tb",
-      "rowCount": 0,
+      "rowCount": 5,
       "rowCountVerifiable": true,
       "columnCount": 7,
       "descriptionOrigin": "Redacción editorial basada en nombres, tipos y relaciones del esquema; no declarada como COMMENT en el respaldo."
@@ -969,7 +969,7 @@
     {
       "name": "tb_payment_transaction",
       "engine": "InnoDB",
-      "options": "ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "options": "ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
       "description": "Datos de transacciones de pasarela asociadas a un pago, incluida la referencia externa y respuesta recibida.",
       "columns": [
         {
@@ -1102,7 +1102,7 @@
         }
       ],
       "group": "tb",
-      "rowCount": 9,
+      "rowCount": 11,
       "rowCountVerifiable": true,
       "columnCount": 7,
       "descriptionOrigin": "Redacción editorial basada en nombres, tipos y relaciones del esquema; no declarada como COMMENT en el respaldo."
@@ -1110,7 +1110,7 @@
     {
       "name": "tb_payments",
       "engine": "InnoDB",
-      "options": "ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "options": "ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
       "description": "Pagos asociados a órdenes, con importe, método de pago del usuario y estado del pago.",
       "columns": [
         {
@@ -1266,7 +1266,7 @@
         }
       ],
       "group": "tb",
-      "rowCount": 10,
+      "rowCount": 11,
       "rowCountVerifiable": true,
       "columnCount": 7,
       "descriptionOrigin": "Redacción editorial basada en nombres, tipos y relaciones del esquema; no declarada como COMMENT en el respaldo."
@@ -1917,7 +1917,7 @@
         }
       ],
       "group": "tb",
-      "rowCount": 367,
+      "rowCount": 7500,
       "rowCountVerifiable": true,
       "columnCount": 7,
       "descriptionOrigin": "Redacción editorial basada en nombres, tipos y relaciones del esquema; no declarada como COMMENT en el respaldo."
@@ -1925,7 +1925,7 @@
     {
       "name": "tb_refunds",
       "engine": "InnoDB",
-      "options": "ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "options": "ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
       "description": "Devoluciones de importes vinculadas a pagos, con cantidad reembolsada, motivo y fechas.",
       "columns": [
         {
@@ -2044,7 +2044,7 @@
         }
       ],
       "group": "tb",
-      "rowCount": 1,
+      "rowCount": 2,
       "rowCountVerifiable": true,
       "columnCount": 6,
       "descriptionOrigin": "Redacción editorial basada en nombres, tipos y relaciones del esquema; no declarada como COMMENT en el respaldo."
@@ -2524,7 +2524,7 @@
     {
       "name": "tb_user_addresses",
       "engine": "InnoDB",
-      "options": "ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "options": "ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
       "description": "Direcciones asociadas a usuarios para entrega, con destinatario, instrucciones y coordenadas opcionales.",
       "columns": [
         {
@@ -2749,7 +2749,7 @@
         }
       ],
       "group": "tb",
-      "rowCount": 5,
+      "rowCount": 7,
       "rowCountVerifiable": true,
       "columnCount": 13,
       "descriptionOrigin": "Redacción editorial basada en nombres, tipos y relaciones del esquema; no declarada como COMMENT en el respaldo.",
@@ -2873,7 +2873,7 @@
     {
       "name": "tbd_address_components",
       "engine": "InnoDB",
-      "options": "ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "options": "ENGINE=InnoDB AUTO_INCREMENT=43 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
       "description": "Componentes individuales de una dirección, con tipo, valor y relaciones a la dirección y a un componente superior.",
       "columns": [
         {
@@ -3049,7 +3049,7 @@
         }
       ],
       "group": "tbd",
-      "rowCount": 0,
+      "rowCount": 42,
       "rowCountVerifiable": true,
       "columnCount": 8,
       "descriptionOrigin": "Redacción editorial basada en nombres, tipos y relaciones del esquema; no declarada como COMMENT en el respaldo."
@@ -4334,7 +4334,7 @@
         }
       ],
       "group": "tbd",
-      "rowCount": 0,
+      "rowCount": 5,
       "rowCountVerifiable": true,
       "columnCount": 5,
       "descriptionOrigin": "Redacción editorial basada en nombres, tipos y relaciones del esquema; no declarada como COMMENT en el respaldo."
@@ -5113,6 +5113,6 @@
     "tbd_user_payment_methods",
     "tbd_users_wishlist_products"
   ],
-  "totalRowsInBackup": 104171,
+  "totalRowsInBackup": 118555,
   "descriptionPolicy": "Las descripciones son editoriales e inferidas del esquema; no deben interpretarse como comentarios oficiales ni como reglas de negocio no declaradas."
 }

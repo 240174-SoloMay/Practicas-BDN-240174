@@ -2,43 +2,43 @@
 
 **Proyecto:** Practicas-BDN-240174  
 **Motor / versión:** MySQL 8.0.46  
-**Respaldo de referencia:** `respaldo3Casos_211126.sql`  
-**SHA-256:** `8e7c159711942631c7c2decea832a786ea0db93e70df236686b022030e99f577`  
+**Respaldo de referencia:** `respaldo071226.sql`  
+**SHA-256:** `01d4f775ddce9b1ddf4f1df963244f3790fff34a7edf27bce2891d45b7e92f3d`  
 **Charset / collation:** `utf8mb4` / `utf8mb4_0900_ai_ci`
 
 ## Alcance y verificación
 
 Se contrastaron nombres y orden de columnas, claves primarias y foráneas, índices y cantidades por tabla contra el respaldo SQL. No se ejecutó el SQL ni se consultó una base de datos. Los conteos corresponden a filas incluidas en el respaldo, no a una consulta en vivo. Las 25 tablas tienen una sección de datos en el archivo; cuando no hay sentencias `INSERT`, el conteo es 0. El respaldo no declara `COMMENT` para tablas ni columnas. Las descripciones incluidas son editoriales y se redactaron a partir de los nombres, tipos y relaciones; no son comentarios oficiales ni reglas de negocio confirmadas.
 
-**Resumen:** 25 tablas · 197 columnas · 41 relaciones FK · 104,171 filas incluidas en el respaldo.
+**Resumen:** 25 tablas · 197 columnas · 41 relaciones FK · 118,555 filas incluidas en el respaldo.
 
 ## Índice
 
 - [tb_carts](#tb_carts) — 5 registros
 - [tb_categories](#tb_categories) — 100 registros
-- [tb_logs](#tb_logs) — 53,427 registros
+- [tb_logs](#tb_logs) — 60,620 registros
 - [tb_order_cancellations](#tb_order_cancellations) — 2 registros
 - [tb_orders](#tb_orders) — 5 registros
-- [tb_payment_methods](#tb_payment_methods) — 0 registros
-- [tb_payment_transaction](#tb_payment_transaction) — 9 registros
-- [tb_payments](#tb_payments) — 10 registros
+- [tb_payment_methods](#tb_payment_methods) — 5 registros
+- [tb_payment_transaction](#tb_payment_transaction) — 11 registros
+- [tb_payments](#tb_payments) — 11 registros
 - [tb_people](#tb_people) — 7,504 registros
 - [tb_product_categories](#tb_product_categories) — 20,119 registros
 - [tb_products](#tb_products) — 15,024 registros
-- [tb_products_users_providers](#tb_products_users_providers) — 367 registros
-- [tb_refunds](#tb_refunds) — 1 registros
+- [tb_products_users_providers](#tb_products_users_providers) — 7,500 registros
+- [tb_refunds](#tb_refunds) — 2 registros
 - [tb_returns](#tb_returns) — 1 registros
 - [tb_shipments](#tb_shipments) — 6 registros
 - [tb_user](#tb_user) — 7,529 registros
-- [tb_user_addresses](#tb_user_addresses) — 5 registros
+- [tb_user_addresses](#tb_user_addresses) — 7 registros
 - [tbc_payment_methods_types](#tbc_payment_methods_types) — 5 registros
-- [tbd_address_components](#tbd_address_components) — 0 registros
+- [tbd_address_components](#tbd_address_components) — 42 registros
 - [tbd_cancellation_items](#tbd_cancellation_items) — 2 registros
 - [tbd_cart_items](#tbd_cart_items) — 22 registros
 - [tbd_order_items](#tbd_order_items) — 22 registros
 - [tbd_return_items](#tbd_return_items) — 1 registros
 - [tbd_user_payment_methods](#tbd_user_payment_methods) — 5 registros
-- [tbd_users_wishlist_products](#tbd_users_wishlist_products) — 0 registros
+- [tbd_users_wishlist_products](#tbd_users_wishlist_products) — 5 registros
 
 ## Conteo de filas por tabla
 
@@ -48,29 +48,29 @@ El siguiente conteo corresponde a filas incluidas en el respaldo SQL; no es una 
 |---|---:|
 | [tb_carts](#tb_carts) | 5 filas |
 | [tb_categories](#tb_categories) | 100 filas |
-| [tb_logs](#tb_logs) | 53,427 filas |
+| [tb_logs](#tb_logs) | 60,620 filas |
 | [tb_order_cancellations](#tb_order_cancellations) | 2 filas |
 | [tb_orders](#tb_orders) | 5 filas |
-| [tb_payment_methods](#tb_payment_methods) | 0 filas |
-| [tb_payment_transaction](#tb_payment_transaction) | 9 filas |
-| [tb_payments](#tb_payments) | 10 filas |
+| [tb_payment_methods](#tb_payment_methods) | 5 filas |
+| [tb_payment_transaction](#tb_payment_transaction) | 11 filas |
+| [tb_payments](#tb_payments) | 11 filas |
 | [tb_people](#tb_people) | 7,504 filas |
 | [tb_product_categories](#tb_product_categories) | 20,119 filas |
 | [tb_products](#tb_products) | 15,024 filas |
-| [tb_products_users_providers](#tb_products_users_providers) | 367 filas |
-| [tb_refunds](#tb_refunds) | 1 filas |
+| [tb_products_users_providers](#tb_products_users_providers) | 7,500 filas |
+| [tb_refunds](#tb_refunds) | 2 filas |
 | [tb_returns](#tb_returns) | 1 filas |
 | [tb_shipments](#tb_shipments) | 6 filas |
 | [tb_user](#tb_user) | 7,529 filas |
-| [tb_user_addresses](#tb_user_addresses) | 5 filas |
+| [tb_user_addresses](#tb_user_addresses) | 7 filas |
 | [tbc_payment_methods_types](#tbc_payment_methods_types) | 5 filas |
-| [tbd_address_components](#tbd_address_components) | 0 filas |
+| [tbd_address_components](#tbd_address_components) | 42 filas |
 | [tbd_cancellation_items](#tbd_cancellation_items) | 2 filas |
 | [tbd_cart_items](#tbd_cart_items) | 22 filas |
 | [tbd_order_items](#tbd_order_items) | 22 filas |
 | [tbd_return_items](#tbd_return_items) | 1 filas |
 | [tbd_user_payment_methods](#tbd_user_payment_methods) | 5 filas |
-| [tbd_users_wishlist_products](#tbd_users_wishlist_products) | 0 filas |
+| [tbd_users_wishlist_products](#tbd_users_wishlist_products) | 5 filas |
 
 ## Tablas y columnas
 
@@ -115,8 +115,8 @@ El siguiente conteo corresponde a filas incluidas en el respaldo SQL; no es una 
 ### tb_logs
 
 - **Descripción:** Bitácora de operaciones registradas sobre tablas y filas, con usuario, tipo de operación, fecha, descripción y estado.
-- **Registros en el respaldo:** 53,427
-- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB AUTO_INCREMENT=58541 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
+- **Registros en el respaldo:** 60,620
+- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB AUTO_INCREMENT=65734 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
 
 | Columna | Tipo | NULL | DEFAULT | PK | FK / referencia | AUTO_INCREMENT | ON UPDATE | Descripción |
 |---|---|---|---|---|---|---|---|---|
@@ -178,8 +178,8 @@ El siguiente conteo corresponde a filas incluidas en el respaldo SQL; no es una 
 ### tb_payment_methods
 
 - **Descripción:** Catálogo de métodos de pago, con nombre, descripción, tipo de método y estado.
-- **Registros en el respaldo:** 0
-- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
+- **Registros en el respaldo:** 5
+- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
 
 | Columna | Tipo | NULL | DEFAULT | PK | FK / referencia | AUTO_INCREMENT | ON UPDATE | Descripción |
 |---|---|---|---|---|---|---|---|---|
@@ -197,8 +197,8 @@ El siguiente conteo corresponde a filas incluidas en el respaldo SQL; no es una 
 ### tb_payment_transaction
 
 - **Descripción:** Datos de transacciones de pasarela asociadas a un pago, incluida la referencia externa y respuesta recibida.
-- **Registros en el respaldo:** 9
-- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
+- **Registros en el respaldo:** 11
+- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
 
 | Columna | Tipo | NULL | DEFAULT | PK | FK / referencia | AUTO_INCREMENT | ON UPDATE | Descripción |
 |---|---|---|---|---|---|---|---|---|
@@ -216,8 +216,8 @@ El siguiente conteo corresponde a filas incluidas en el respaldo SQL; no es una 
 ### tb_payments
 
 - **Descripción:** Pagos asociados a órdenes, con importe, método de pago del usuario y estado del pago.
-- **Registros en el respaldo:** 10
-- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
+- **Registros en el respaldo:** 11
+- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
 
 | Columna | Tipo | NULL | DEFAULT | PK | FK / referencia | AUTO_INCREMENT | ON UPDATE | Descripción |
 |---|---|---|---|---|---|---|---|---|
@@ -297,7 +297,7 @@ El siguiente conteo corresponde a filas incluidas en el respaldo SQL; no es una 
 ### tb_products_users_providers
 
 - **Descripción:** Asociación entre usuarios y productos para registrar el tipo de participación del usuario como proveedor.
-- **Registros en el respaldo:** 367
+- **Registros en el respaldo:** 7,500
 - **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** user_ID, product_ID
 
 | Columna | Tipo | NULL | DEFAULT | PK | FK / referencia | AUTO_INCREMENT | ON UPDATE | Descripción |
@@ -316,8 +316,8 @@ El siguiente conteo corresponde a filas incluidas en el respaldo SQL; no es una 
 ### tb_refunds
 
 - **Descripción:** Devoluciones de importes vinculadas a pagos, con cantidad reembolsada, motivo y fechas.
-- **Registros en el respaldo:** 1
-- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
+- **Registros en el respaldo:** 2
+- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
 
 | Columna | Tipo | NULL | DEFAULT | PK | FK / referencia | AUTO_INCREMENT | ON UPDATE | Descripción |
 |---|---|---|---|---|---|---|---|---|
@@ -393,8 +393,8 @@ El siguiente conteo corresponde a filas incluidas en el respaldo SQL; no es una 
 ### tb_user_addresses
 
 - **Descripción:** Direcciones asociadas a usuarios para entrega, con destinatario, instrucciones y coordenadas opcionales.
-- **Registros en el respaldo:** 5
-- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
+- **Registros en el respaldo:** 7
+- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
 
 | Columna | Tipo | NULL | DEFAULT | PK | FK / referencia | AUTO_INCREMENT | ON UPDATE | Descripción |
 |---|---|---|---|---|---|---|---|---|
@@ -438,8 +438,8 @@ El siguiente conteo corresponde a filas incluidas en el respaldo SQL; no es una 
 ### tbd_address_components
 
 - **Descripción:** Componentes individuales de una dirección, con tipo, valor y relaciones a la dirección y a un componente superior.
-- **Registros en el respaldo:** 0
-- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
+- **Registros en el respaldo:** 42
+- **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB AUTO_INCREMENT=43 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** ID
 
 | Columna | Tipo | NULL | DEFAULT | PK | FK / referencia | AUTO_INCREMENT | ON UPDATE | Descripción |
 |---|---|---|---|---|---|---|---|---|
@@ -569,7 +569,7 @@ El siguiente conteo corresponde a filas incluidas en el respaldo SQL; no es una 
 ### tbd_users_wishlist_products
 
 - **Descripción:** Tabla de asociación entre usuarios y productos guardados en su lista de deseos.
-- **Registros en el respaldo:** 0
+- **Registros en el respaldo:** 5
 - **Motor:** InnoDB · **Opciones:** `ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci` · **PK:** user_ID, product_ID
 
 | Columna | Tipo | NULL | DEFAULT | PK | FK / referencia | AUTO_INCREMENT | ON UPDATE | Descripción |

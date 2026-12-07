@@ -1,7 +1,7 @@
 # Diagrama ER interactivo · db_test_7b
 
 Explorador local del esquema MySQL 8.0.46 verificado contra
-`respaldo3Casos_211126.sql`.
+`respaldo071226.sql`.
 
 Paleta visual: `#0B1320`, `#0F2A45`, `#1E4E6A`, `#8FB8C9` y `#F2EFE9`.
 
