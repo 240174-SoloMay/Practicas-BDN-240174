@@ -73,13 +73,13 @@ Se realizaron correcciones para mejorar la consistencia de los datos y completar
 
 Representación gráfica de la estructura de la base de datos, que permite consultar las tablas, columnas, claves primarias, claves foráneas, relaciones y cantidades de registros.
 
-[Visualizar Diagrama ER Interactivo](https://240174-solomay.github.io/Practicas-BDN-240174/Practica%2004/docs/Diagrama_ER_Interactivo/index.html?v=071226)
+[Visualizar Diagrama ER Interactivo](https://240174-solomay.github.io/Practicas-BDN-240174/Practica%2004/docs/Diagrama_ER_Interactivo/index.html?v=20261207-2)
 
 ### Diccionario de Datos
 
 Documentación de las tablas, atributos, tipos de datos, restricciones, claves y cantidades de registros incluidos en el respaldo SQL actualizado.
 
-[Visualizar Diccionario de Datos](https://240174-solomay.github.io/Practicas-BDN-240174/Practica%2004/docs/Diccionario_Datos/index.html?v=071226)
+[Visualizar Diccionario de Datos](https://240174-solomay.github.io/Practicas-BDN-240174/Practica%2004/docs/Diccionario_Datos/index.html?v=20261207-2)
 
 ---
 
